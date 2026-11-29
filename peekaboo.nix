@@ -36,16 +36,15 @@ in
   config = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
     home.packages = [ peekaboo ];
 
-    # The CLI never launches the app, so keep it running from login.
+    # The CLI never launches the app, so launchd keeps it running. It runs the
+    # binary, not `open -a`, so launchd can see the app quit and restart it.
     launchd.agents.peekaboo = {
       enable = true;
       config = {
-        ProgramArguments = [
-          "/usr/bin/open"
-          "-a"
-          "${peekaboo}/Applications/Peekaboo.app"
-        ];
+        ProgramArguments = [ "${peekaboo}/Applications/Peekaboo.app/Contents/MacOS/Peekaboo" ];
         RunAtLoad = true;
+        KeepAlive = true;
+        ProcessType = "Interactive";
       };
     };
   };
