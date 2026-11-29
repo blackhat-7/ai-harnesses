@@ -41,7 +41,6 @@ let
   hasMcp = name: builtins.hasAttr name claudeMcpServers;
   claudeMcpAllows =
     lib.optionals (hasMcp "bestiary") [ "mcp__bestiary" ]
-    ++ lib.optionals (hasMcp "firefox-devtools") [ "mcp__firefox-devtools" ]
     ++ lib.optionals (hasMcp "playwright") [ "mcp__playwright" ];
 
   claudeSettings = {

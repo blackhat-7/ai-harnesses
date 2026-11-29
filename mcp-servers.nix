@@ -118,30 +118,6 @@ let
         CRG_ACCEPT_CLOUD_EMBEDDINGS = "1";
       };
     };
-    # Launches its own Zen window next to the everyday one, with a persistent
-    # profile in ~/.firefox-devtools-mcp (log in there once).
-    firefox-devtools = {
-      command = "npx";
-      args = [
-        "-y"
-        "@mozilla/firefox-devtools-mcp@latest"
-        "--auto-profile"
-        "--firefox-path"
-      ]
-      ++ (
-        if pkgs.stdenv.hostPlatform.isDarwin then
-          [
-            "/Applications/Zen.app/Contents/MacOS/zen"
-            # Reach work-tailnet hosts like Zen's Work profile (work.pac comes from dotfiles).
-            "--pref"
-            "network.proxy.type=2"
-            "--pref"
-            "network.proxy.autoconfig_url=file://${config.home.homeDirectory}/.config/tailscale/work.pac"
-          ]
-        else
-          [ "/usr/bin/zen-browser" ]
-      );
-    };
     aftershoot-mcp = {
       type = "http";
       url = "https://heimdall.aftershoot.dev/mcp";
