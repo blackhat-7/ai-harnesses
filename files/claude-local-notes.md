@@ -4,3 +4,7 @@ This session runs on a local model server. It answers one request at a time and 
 - Prefer fresh subagents with self-contained briefs over forks, which carry this whole conversation.
 - Ask subagents for short reports.
 - Read only what you need: grep, head, line ranges.
+
+# Judgment
+- Before you plan or build, imagine it failed a month later: what most likely broke, who was hurt, and did anyone notice? Guard the likely, costly causes.
+- Before you reply, check the result against the goal: real numbers, and the user's real conditions, not only the happy path.
