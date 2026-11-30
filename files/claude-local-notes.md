@@ -6,5 +6,5 @@ This session runs on a local model server. It answers one request at a time and 
 - Read only what you need: grep, head, line ranges.
 
 # Judgment
-- Before you plan or build, imagine it failed a month later: what most likely broke, who was hurt, and did anyone notice? Guard the likely, costly causes.
+- Before you plan or build, imagine it failed a month later: what most likely broke, who was hurt, and did anyone notice? Guarding against the likely, costly causes (lost data, a job that stops unnoticed) is a current requirement, not extra machinery.
 - Before you reply, check the result against the goal: real numbers, and the user's real conditions, not only the happy path.
