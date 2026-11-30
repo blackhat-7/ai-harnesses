@@ -7,8 +7,6 @@
 #   claude-local --no-opus        # all agents local; Claude Haiku only for helper calls,
 #                                 # WebSearch and safety checks
 #   claude-local --offline        # everything local, no Claude usage
-#   claude-local --data-tools     # also offer the PostHog and Aftershoot tools (hidden otherwise);
-#                                 # with --continue it brings them into the last chat
 #   LOCAL_MODEL=qwen claude-local # the first served model whose name contains "qwen"
 #   /model opus, /model <local>   # switch the main agent in-session
 #
@@ -20,13 +18,11 @@ base="${base%/}"
 mode=opus # opus | no-opus | offline
 main=""   # the main agent's model, from --model
 effort="" # set when the caller chose an effort
-data_tools="" # set by --data-tools
 args=()
 while [ $# -gt 0 ]; do
   case $1 in
     --offline) mode=offline ;;
     --no-opus) mode=no-opus ;;
-    --data-tools) data_tools=1 ;;
     --model) main=${2:-}; shift ;;
     --model=*) main=${1#--model=} ;;
     --effort | --effort=*) effort=1; args+=("$1") ;;
@@ -124,12 +120,6 @@ else
   # still correct; Opus 5.5 defaults to medium too.
   [ -n "$effort" ] || extra+=(--effort medium)
 fi
-
-# PostHog and Aftershoot offer about 670 tools. Tool search defers them, but their
-# names alone are about a quarter of a new chat's prompt, which the local server
-# reads again for every new chat and subagent. The = form keeps the list from
-# taking a prompt that follows it as another tool name.
-[ -n "$data_tools" ] || extra+=("--disallowedTools=mcp__posthog,mcp__claude_ai_aftershoot-mcp")
 
 # The shim adds this file's text to the system prompt of every local agent turn.
 export CLAUDE_LOCAL_NOTES="@notes@"

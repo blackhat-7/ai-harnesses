@@ -91,6 +91,9 @@ in
     ${helpers.copyFile "$HOME/.claude/statusline-command.sh" ./scripts/claude-statusline.sh}
     chmod +x "$HOME/.claude/statusline-command.sh"
     rm -f "$HOME/.claude/notify.sh"
+    # claude-local's shim leaves these tools' names out of the prompt; /data-tools brings them back.
+    mkdir -p "$HOME/.claude/commands"
+    ${helpers.copyFile "$HOME/.claude/commands/data-tools.md" ./files/data-tools.md}
     ${helpers.writeJson "$HOME/.claude/settings.json" claudeSettings}
     ${helpers.mergeJson "$HOME/.claude.json" { mcpServers = claudeMcpServers; }}
   '';

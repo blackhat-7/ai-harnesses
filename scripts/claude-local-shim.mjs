@@ -16,6 +16,8 @@
 //     subagent's. A flag such as --append-system-prompt reaches only the main agent.
 //   - Tools loaded by ToolSearch reach the model at the end of the prompt and are
 //     called through one fixed tool; see inlineLoadedTools.
+//   - The PostHog and Aftershoot tools are left out of the list of deferred tools;
+//     see hideTools.
 //   - A tool call the server sent back as text, because it names a tool the request
 //     does not declare, reaches Claude Code as a call; see parseToolCalls.
 //   - With CLAUDE_LOCAL_HELPER_MODEL set (a Claude model), requests for Claude
@@ -106,6 +108,33 @@ function inlineLoadedTools(request) {
     }
   }
   return true;
+}
+
+// Claude Code lists the name of every tool ToolSearch can load. PostHog (479 tools)
+// and Aftershoot (187) fill about a quarter of a new chat's prompt with them, which
+// the server reads again for every new chat and subagent. Their lines are left out;
+// ToolSearch still finds and loads the tools, and /data-tools tells the model to.
+const deferredList = "The following deferred tools are now available via ToolSearch";
+const hiddenTools = /^mcp__(posthog|claude_ai_aftershoot-mcp)__.*\n?/gm;
+const hide = (text) => (text.includes(deferredList) ? text.replace(hiddenTools, "") : text);
+
+function hideTools(request) {
+  let changed = false;
+  for (const message of request.messages ?? []) {
+    if (typeof message.content === "string") {
+      const text = hide(message.content);
+      changed ||= text !== message.content;
+      message.content = text;
+      continue;
+    }
+    for (const block of message.content ?? []) {
+      if (typeof block.text !== "string") continue;
+      const text = hide(block.text);
+      changed ||= text !== block.text;
+      block.text = text;
+    }
+  }
+  return changed;
 }
 
 // The input schema of each tool ToolSearch loaded, by name. The server is not told
@@ -320,6 +349,10 @@ export function rewriteRequest(body, models = {}, notes = "") {
   }
 
   if (inlineLoadedTools(request)) {
+    changed = true;
+  }
+
+  if (hideTools(request)) {
     changed = true;
   }
 

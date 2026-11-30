@@ -283,6 +283,27 @@ test("a loaded tool is described where ToolSearch returned it, and the tool list
   assert.match(text.text, /Loaded mcp__zomato__search[\s\S]*Find restaurants/);
 });
 
+test("PostHog and Aftershoot names leave the deferred tool list, and only that list", () => {
+  const list = (...names) =>
+    ["The following deferred tools are now available via ToolSearch. Use ToolSearch to load them:", ...names, "", "# MCP Server Instructions"].join("\n");
+  const all = list("WebSearch", "mcp__posthog__insights-list", "mcp__claude_ai_aftershoot-mcp__sentry_get_issue", "mcp__claude_ai_Gmail__search_threads");
+  const kept = list("WebSearch", "mcp__claude_ai_Gmail__search_threads");
+  const request = {
+    messages: [
+      { role: "user", content: "what does mcp__posthog__insights-list return?" },
+      { role: "system", content: all },
+      { role: "assistant", content: "ok" },
+      { role: "user", content: [{ type: "text", text: all }] },
+    ],
+  };
+
+  assert.deepEqual(JSON.parse(rewriteRequest(JSON.stringify(request))).messages, [
+    { role: "user", content: [{ type: "text", text: "what does mcp__posthog__insights-list return?" }, reminder(kept)] },
+    { role: "assistant", content: "ok" },
+    { role: "user", content: [{ type: "text", text: kept }] },
+  ]);
+});
+
 test("calls to a loaded tool go back to the model as call_loaded_tool", () => {
   const call = { type: "tool_use", id: "t2", name: zomato.name, input: { q: "momos" } };
   const messages = [...searchTurn, { role: "assistant", content: [call] }];
