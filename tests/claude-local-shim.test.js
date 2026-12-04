@@ -283,6 +283,19 @@ test("a loaded tool is described where ToolSearch returned it, and the tool list
   assert.match(text.text, /Loaded mcp__zomato__search[\s\S]*Find restaurants/);
 });
 
+test("a search that finds a tool already in the list says to call it directly", () => {
+  const agent = { name: "Agent", input_schema: { type: "object" } };
+  const turn = [
+    { role: "user", content: "review this plan" },
+    { role: "assistant", content: [{ type: "tool_use", id: "t1", name: "ToolSearch", input: { query: "select:Agent" } }] },
+    { role: "user", content: [{ type: "tool_result", tool_use_id: "t1", content: [{ type: "tool_reference", tool_name: "Agent" }] }] },
+  ];
+
+  const after = JSON.parse(rewriteRequest(JSON.stringify({ tools: [toolSearch, agent], messages: turn })));
+  const [text] = after.messages[2].content[0].content;
+  assert.equal(text.text, "Agent is already loaded: call it directly.");
+});
+
 test("PostHog and Aftershoot names leave the deferred tool list, and only that list", () => {
   const list = (...names) =>
     ["The following deferred tools are now available via ToolSearch. Use ToolSearch to load them:", ...names, "", "# MCP Server Instructions"].join("\n");

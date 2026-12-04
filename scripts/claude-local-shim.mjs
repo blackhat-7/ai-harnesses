@@ -81,11 +81,15 @@ const loadedToolDefinition = {
   },
 };
 
-const describeLoadedTool = (name, tool) =>
-  tool
-    ? `Loaded ${name}. Call it with ${loadedTool} as {"name": "${name}", "input": {...}}.\n` +
-      `Description: ${tool.description ?? ""}\nInput schema: ${JSON.stringify(tool.input_schema ?? {})}`
-    : `${name} is no longer available.`;
+// A search can also find a tool that is always declared, such as Agent; saying it
+// was gone made the model drop the call.
+const describeLoadedTool = (name, tool, declared) =>
+  declared.has(name)
+    ? `${name} is already loaded: call it directly.`
+    : tool
+      ? `Loaded ${name}. Call it with ${loadedTool} as {"name": "${name}", "input": {...}}.\n` +
+        `Description: ${tool.description ?? ""}\nInput schema: ${JSON.stringify(tool.input_schema ?? {})}`
+      : `${name} is no longer available.`;
 
 function inlineLoadedTools(request) {
   if (!request.tools?.some((tool) => tool.name === "ToolSearch")) return false;
@@ -101,7 +105,7 @@ function inlineLoadedTools(request) {
       } else if (block.type === "tool_result" && Array.isArray(block.content)) {
         block.content = block.content.map((part) =>
           part.type === "tool_reference"
-            ? { type: "text", text: describeLoadedTool(part.tool_name, loaded.get(part.tool_name)) }
+            ? { type: "text", text: describeLoadedTool(part.tool_name, loaded.get(part.tool_name), declared) }
             : part,
         );
       }
