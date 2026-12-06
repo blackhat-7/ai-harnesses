@@ -150,6 +150,30 @@ claude-local -p 'hello'          # all other arguments go to claude
   Claude models, WebSearch and safety checks (recognised by their system prompt)
   to `api.anthropic.com` instead; without one it answers WebSearch from Exa.
 
+## Go models in Claude Code
+
+`claude-go` starts Claude Code with the OpenCode Go models added to `/model`, next to
+the Claude models. Plain `claude` is untouched. The key comes from
+`~/.config/creds/opencode.txt` (`OPENCODE_GO_KEY_FILE` overrides it).
+
+```bash
+claude-go                      # /model lists "Go: <name>" rows
+claude-go --model go-kimi-k3   # a Go model as the main agent
+```
+
+- Rows are named `go-<id>` so Go's `claude-haiku-5-5` cannot clash with the real one.
+  `scripts/claude-go-proxy.mjs` strips the prefix and sends those requests to Go's
+  Anthropic API (`https://opencode.ai/inference/go/v1/messages`) with the Go key. Every other
+  request goes to Anthropic with the claude.ai login, which is never sent to Go.
+- Claude Code lists a gateway's `/v1/models` only for API-key sessions, which would drop the
+  login and its connectors. So the proxy writes a `modelPicker` setting (`--settings`) from
+  `~/.cache/claude-go-models.json`. The cache is refreshed in the background on every start and
+  used by the next one; only the first start waits (up to 2 s) for Go.
+- Go routes by session, and Claude Code sends its own session header, so none is added.
+- Claude Code does not know Go's context windows and assumes its own, so a Go model with a
+  smaller window than that can overflow before auto-compact runs.
+- Embedding and decision models are left out.
+
 ## Atlassian MCP auth and read-only setup
 
 1. In **Atlassian Administration > Rovo > Rovo MCP server**, allow only trusted client domains, keep **OAuth 2.1** enabled, and turn **API token** auth off unless you explicitly need headless service auth.

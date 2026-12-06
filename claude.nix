@@ -29,6 +29,15 @@ let
     ] (builtins.readFile ./scripts/claude-local.sh);
   };
 
+  # Claude Code with OpenCode Go models listed in /model next to the Claude models.
+  claudeGo = pkgs.writeShellApplication {
+    name = "claude-go";
+    runtimeInputs = [ pkgs.nodejs ];
+    text = builtins.replaceStrings [ "@proxy@" ] [ "${./scripts/claude-go-proxy.mjs}" ] (
+      builtins.readFile ./scripts/claude-go.sh
+    );
+  };
+
   # Claude Code reaches Aftershoot, Atlassian, Slack and Gmail through claude.ai connectors, so the
   # local MCP servers would only duplicate them (slack and gmail would call Claude Code itself).
   claudeMcpServers = builtins.removeAttrs mcpData.mcpServers [
@@ -84,7 +93,10 @@ let
   };
 in
 {
-  home.packages = [ claudeLocal ];
+  home.packages = [
+    claudeLocal
+    claudeGo
+  ];
 
   home.activation.writeClaudeConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     mkdir -p "$HOME/.claude"
