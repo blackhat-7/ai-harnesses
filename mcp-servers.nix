@@ -163,6 +163,11 @@ let
         "mcp"
         "--bridge-socket"
         "${config.home.homeDirectory}/Library/Application Support/Peekaboo/bridge.sock"
+        # The bridge host holds the TCC grants. Without foreground authority
+        # the MCP server refuses focus and global input.
+        "--allow-foreground"
+        # Fallback for apps that reject synthetic typing, such as Zen.
+        "--allow-temporary-clipboard"
       ];
     };
   };

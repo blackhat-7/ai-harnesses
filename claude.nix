@@ -50,7 +50,8 @@ let
   hasMcp = name: builtins.hasAttr name claudeMcpServers;
   claudeMcpAllows =
     lib.optionals (hasMcp "bestiary") [ "mcp__bestiary" ]
-    ++ lib.optionals (hasMcp "playwright") [ "mcp__playwright" ];
+    ++ lib.optionals (hasMcp "playwright") [ "mcp__playwright" ]
+    ++ lib.optionals (hasMcp "peekaboo") [ "mcp__peekaboo" ];
 
   claudeSettings = {
     "$schema" = "https://json.schemastore.org/claude-code-settings.json";

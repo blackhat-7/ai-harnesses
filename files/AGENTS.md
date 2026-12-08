@@ -55,6 +55,11 @@ Set the Agent tool's `model` by how easily you can catch the agent's mistakes:
 
 When the user says it is urgent or gives a deadline: own it yourself (no unchecked subagents), pilot one item end to end first, and check real state (not agent reports) as often as the job needs. Warn the user the moment anything blocks or the ETA slips. If they are away, resolve blockers yourself in the way that loses the least time, but never with anything that raises cost noticeably or is hard to undo.
 
+## Desktop control
+
+- macOS: use the Peekaboo MCP for screenshots, clicks, typing and windows. The PC: use the `pc-desktop` skill. Never use `osascript` or System Events for UI automation; they need Accessibility for the host app and are usually denied.
+- If a control tool reports a missing macOS permission, stop and ask the user to grant it. Do not retry with AppleScript, `cliclick`, or shell workarounds.
+
 ## Notes
 
 - Repo notes `~/Documents/Notes/agents/<repo>.md` (`origin` repo name, else root folder): conventions, commands, gotchas. Read at session start.
