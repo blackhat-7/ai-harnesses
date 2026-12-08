@@ -50,7 +50,7 @@ let
   hasMcp = name: builtins.hasAttr name claudeMcpServers;
   claudeMcpAllows =
     lib.optionals (hasMcp "bestiary") [ "mcp__bestiary" ]
-    ++ lib.optionals (hasMcp "playwright") [ "mcp__playwright" ]
+    ++ lib.optionals (hasMcp "chrome-devtools") [ "mcp__chrome-devtools" ]
     ++ lib.optionals (hasMcp "peekaboo") [ "mcp__peekaboo" ];
 
   claudeSettings = {
@@ -63,6 +63,10 @@ let
       commit = "";
       pr = "";
     };
+    # One browser path: Chrome DevTools MCP on the running Chrome.
+    deniedMcpServers = [
+      { serverName = "claude-in-chrome"; }
+    ];
     permissions =
       if isYolo then
         {
@@ -82,10 +86,11 @@ let
             "WebFetch"
             "WebSearch"
           ] ++ claudeMcpAllows;
-          ask = lib.optionals isRestricted [
+          ask = [ "mcp__chrome-devtools__new_page" ] ++ lib.optionals isRestricted [
             "Edit"
             "Write"
           ];
+          deny = [ "mcp__peekaboo__browser" ];
         };
     enabledPlugins = {
       "pyright-lsp@claude-plugins-official" = true;
@@ -108,6 +113,10 @@ in
     mkdir -p "$HOME/.claude/commands"
     ${helpers.copyFile "$HOME/.claude/commands/data-tools.md" ./files/data-tools.md}
     ${helpers.writeJson "$HOME/.claude/settings.json" claudeSettings}
-    ${helpers.mergeJson "$HOME/.claude.json" { mcpServers = claudeMcpServers; }}
+    ${helpers.mergeJson "$HOME/.claude.json" {
+      mcpServers = claudeMcpServers;
+      # Chrome is driven through Chrome DevTools MCP, not the extension.
+      claudeInChromeDefaultEnabled = false;
+    }}
   '';
 }

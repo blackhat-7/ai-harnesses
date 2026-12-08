@@ -134,9 +134,17 @@ let
       type = "http";
       url = "https://mcp.posthog.com/mcp?readonly=true&mode=tools";
     };
-    playwright = {
+    chrome-devtools = {
+      # Attach to the Chrome the user is already running: real profile, real
+      # logins, and the open tab can be reused instead of opening a new one.
       command = "npx";
-      args = [ "@playwright/mcp@latest" ];
+      args = [
+        "-y"
+        "chrome-devtools-mcp@latest"
+        "--autoConnect=true"
+        "--channel=stable"
+        "--usageStatistics=false"
+      ];
     };
     slack = {
       command = "node";
