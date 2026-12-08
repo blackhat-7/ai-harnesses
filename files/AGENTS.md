@@ -58,6 +58,7 @@ When the user says it is urgent or gives a deadline: own it yourself (no uncheck
 ## Desktop control
 
 - Web pages: use the Chrome DevTools MCP on the Chrome that is already running. Reuse the tab that already shows the site; never open a new tab or window unless the user asks. If the MCP is not connected, tell the user to enable remote debugging at `chrome://inspect/#remote-debugging`; do not fall back to another browser tool.
+- Browser call order: `list_pages`, then `select_page` on the tab already showing the site, then `navigate_page` or `take_snapshot`. If no tab matches, ask before `new_page`. Read pages with `take_snapshot`, not screenshots.
 - Do not use Claude in Chrome, Playwright, or Peekaboo's browser tool for web pages. They are disabled.
 - Native macOS apps: use the Peekaboo MCP with `foreground: false`. Use `foreground: true` only when a background action fails or the app cannot take background input, such as Firefox/Zen focus or a custom-drawn control. Say why before escalating.
 - The PC: use the `pc-desktop` skill.
