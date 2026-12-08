@@ -57,7 +57,9 @@ When the user says it is urgent or gives a deadline: own it yourself (no uncheck
 
 ## Desktop control
 
-- macOS: use the Peekaboo MCP for screenshots, clicks, typing and windows. The PC: use the `pc-desktop` skill. Never use `osascript` or System Events for UI automation; they need Accessibility for the host app and are usually denied.
+- Default to background control. Web pages: use Claude in Chrome, then Playwright. Native macOS apps: use the Peekaboo MCP with `foreground: false`. The PC: use the `pc-desktop` skill.
+- Use Peekaboo `foreground: true` only when a background action fails or the app cannot take background input, such as Firefox/Zen focus or a custom-drawn control. Say why before escalating.
+- Never use `osascript` or System Events for UI automation; they need Accessibility for the host app and are usually denied.
 - If a control tool reports a missing macOS permission, stop and ask the user to grant it. Do not retry with AppleScript, `cliclick`, or shell workarounds.
 
 ## Notes
