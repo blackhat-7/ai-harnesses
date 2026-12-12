@@ -74,6 +74,7 @@ Tables are merged per entry, so a server removed here stays in the file until de
   workspace-write sandbox with network, `approvals_reviewer = "auto_review"`, and
   `~/Documents/Notes` writable.
 - `web_search = "live"`.
+- `project_doc_fallback_filenames = ["CLAUDE.md"]`, so repos with only a CLAUDE.md still give Codex their instructions.
 
 Activation also links every skill in `~/.claude/skills` into `~/.codex/skills`, so a new
 skill shows in Codex after the next switch.

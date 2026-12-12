@@ -67,6 +67,8 @@ let
 
   codexConfig = permissions // {
     web_search = "live";
+    # Repos that only have a CLAUDE.md still give Codex their instructions.
+    project_doc_fallback_filenames = [ "CLAUDE.md" ];
     mcp_servers = builtins.mapAttrs codexMcpServer codexMcpServers;
   };
 in
