@@ -26,6 +26,13 @@ in
     fi
   '';
 
+  # Like mergeJson, for TOML files an app owns at runtime (~/.codex/config.toml).
+  mergeToml = path: value: ''
+    ${pkgs.python3.withPackages (p: [ p.tomlkit ])}/bin/python3 ${./scripts/merge-toml.py} "${path}" <<'EOF'
+    ${builtins.toJSON value}
+    EOF
+  '';
+
   copyFile = path: source: ''
     rm -f "${path}"
     cp ${source} "${path}"

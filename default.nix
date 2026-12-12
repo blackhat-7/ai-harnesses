@@ -4,6 +4,7 @@
   imports = [
     ./pi.nix
     ./claude.nix
+    ./codex.nix
     ./opencode.nix
     ./mcp.nix
     ./peekaboo.nix

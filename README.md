@@ -49,6 +49,7 @@ nix build .#homeConfigurations.<name>.activationPackage \
 
 - MCP servers live in `mcp-servers.nix`.
 - Claude Code config lives in `claude.nix`.
+- Codex config lives in `codex.nix`.
 - opencode config lives in `opencode.nix`.
 - Pi config lives in `pi.nix`.
 - Global engineering guidance lives in `files/AGENTS.md` and is linked to each harness's standard user-level instruction path.
@@ -60,6 +61,34 @@ nix build .#homeConfigurations.<name>.activationPackage \
 - Pi uses `pi-lean-ctx` in additive, lean-profile mode for compressed reads and persistent caching while keeping native bash on the readonly-bash permission path.
 - `code-review-graph` and `bestiary` are installed once as uv tools (upgraded by `just update` in dotfiles) and started lazily from the shared MCP catalog.
 - `pi --lean` (`patches/lean-mode.ts`) cuts the fixed prompt from ~20k to ~9k tokens for small-context local models (`pi --local --lean`): it hides the tools and skills that `piLeanConfig` in `pi.nix` leaves out. Hidden skills still run via `/skill:name`.
+
+## Codex
+
+`codex.nix` sets these keys in `~/.codex/config.toml` and keeps the rest, which Codex
+and the ChatGPT app write themselves (project trust, plugins, the app's own MCP servers).
+Tables are merged per entry, so a server removed here stays in the file until deleted by hand:
+
+- `mcp_servers` from `mcp-servers.nix`, minus `slack` and `gmail` (they call Claude Code).
+  Atlassian keeps Jira/Confluence writes, as Claude Code's Rovo connector does.
+- Permissions by `aiHarnesses.mode`. `auto` is Codex's match for Claude Code's auto mode:
+  workspace-write sandbox with network, `approvals_reviewer = "auto_review"`, and
+  `~/Documents/Notes` writable.
+- `web_search = "live"`.
+
+Activation also links every skill in `~/.claude/skills` into `~/.codex/skills`, so a new
+skill shows in Codex after the next switch.
+
+One-time setup on each machine:
+
+```bash
+npm i -g @openai/codex          # like pi and opencode, in ~/.npm-global (the Mac has Homebrew's)
+codex login --device-auth
+codex mcp login atlassian       # also posthog, indmoney, aftershoot-mcp
+codex plugin add google-calendar@openai-curated-remote
+codex plugin add google-drive@openai-curated-remote
+```
+
+Gmail and Slack come installed with the ChatGPT account.
 
 ## Local models in Claude Code
 
@@ -205,6 +234,7 @@ Home Manager writes:
 - `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.config/opencode/AGENTS.md`, `~/.pi/agent/AGENTS.md`, and `~/.gemini/GEMINI.md` from `files/AGENTS.md`
 - `~/.claude/settings.json`
 - `~/.claude.json`
+- `~/.codex/config.toml` (only the keys above)
 - `~/.config/opencode/opencode.json`
 - `~/.config/opencode/package.json`
 - `~/.config/opencode/plugins/readonly-bash.js`
