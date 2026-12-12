@@ -19,6 +19,7 @@ let
   extraSettings = {
     # npx checks the registry on every start, which can pass the 10 s default.
     chrome-devtools.startup_timeout_sec = 60;
+    aftershoot-mcp.startup_timeout_sec = 60;
     # As in Claude Code: web pages go through Chrome DevTools only.
     peekaboo.disabled_tools = [ "browser" ];
     # Jira and Confluence only, with writes, as Claude Code's Rovo connector has.

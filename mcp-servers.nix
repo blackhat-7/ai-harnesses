@@ -118,10 +118,6 @@ let
         CRG_ACCEPT_CLOUD_EMBEDDINGS = "1";
       };
     };
-    aftershoot-mcp = {
-      type = "http";
-      url = "https://heimdall.aftershoot.dev/mcp";
-    };
     atlassian = {
       type = "http";
       url = "https://mcp.atlassian.com/v1/mcp";
@@ -162,6 +158,19 @@ let
     };
   }
   // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
+    # heimdall.aftershoot.dev blocks direct clients. Its work-tailnet name is open, and the
+    # Mac's userspace work tailscaled reaches it only through its HTTP proxy, which
+    # mcp-remote can use. The PC has no work tailnet. mcp-remote runs the Google sign-in.
+    aftershoot-mcp = {
+      command = "npx";
+      args = [
+        "-y"
+        "mcp-remote@0.18.3"
+        "https://heimdall.komodo-ghost.ts.net/mcp"
+        "--enable-proxy"
+      ];
+      env.HTTPS_PROXY = "http://127.0.0.1:1055";
+    };
     # Computer use: screenshots, clicks, typing. Installed by peekaboo.nix.
     peekaboo = {
       command = "peekaboo";
@@ -204,7 +213,7 @@ let
     // {
       lifecycle = v.lifecycle or "lazy";
     }
-    // lib.optionalAttrs (builtins.elem name [ "aftershoot-mcp" "indmoney" "posthog" ]) {
+    // lib.optionalAttrs (builtins.elem name [ "indmoney" "posthog" ]) {
       auth = "oauth";
     }
     // lib.optionalAttrs (builtins.elem name [ "slack" "gmail" ]) {

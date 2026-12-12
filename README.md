@@ -84,7 +84,7 @@ One-time setup on each machine:
 ```bash
 npm i -g @openai/codex          # like pi and opencode, in ~/.npm-global (the Mac has Homebrew's)
 codex login --device-auth
-codex mcp login atlassian       # also posthog, indmoney, aftershoot-mcp
+codex mcp login atlassian       # also posthog, indmoney
 codex plugin add google-calendar@openai-curated-remote
 codex plugin add google-drive@openai-curated-remote
 ```
