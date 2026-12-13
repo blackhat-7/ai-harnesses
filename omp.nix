@@ -28,6 +28,13 @@ let
   ) shared;
   servers =
     local
+    # Listing Aftershoot tools can exceed 30s. This setting also controls
+    # tool calls, so keep OMP's normal ten-minute tool deadline.
+    // lib.optionalAttrs (local ? aftershoot-mcp) {
+      aftershoot-mcp = local.aftershoot-mcp // {
+        timeout = 600000;
+      };
+    }
     // lib.optionalAttrs (shared != { }) {
       codex = {
         command = "${pkgs.python3}/bin/python3";
