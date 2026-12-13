@@ -3,6 +3,7 @@
 {
   imports = [
     ./pi.nix
+    ./omp.nix
     ./claude.nix
     ./codex.nix
     ./opencode.nix
@@ -11,21 +12,27 @@
     ./chats-backup.nix
   ];
 
-  config.home.file = lib.mkMerge [
-    (lib.genAttrs [
-      ".claude/CLAUDE.md"
-      ".codex/AGENTS.md"
-      ".config/opencode/AGENTS.md"
-      ".pi/agent/AGENTS.md"
-      ".gemini/GEMINI.md"
-    ] (_: {
-      source = ./files/AGENTS.md;
-    }))
-  ];
+  config.home.file =
+    lib.genAttrs
+      [
+        ".claude/CLAUDE.md"
+        ".codex/AGENTS.md"
+        ".config/opencode/AGENTS.md"
+        ".pi/agent/AGENTS.md"
+        ".omp/agent/RULES.md"
+        ".gemini/GEMINI.md"
+      ]
+      (_: {
+        source = ./files/AGENTS.md;
+      });
 
   options.aiHarnesses = {
     mode = lib.mkOption {
-      type = lib.types.enum [ "restricted" "auto" "yolo" ];
+      type = lib.types.enum [
+        "restricted"
+        "auto"
+        "yolo"
+      ];
       default = "restricted";
       description = "Permission profile for generated AI harness configs.";
     };

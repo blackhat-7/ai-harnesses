@@ -1,6 +1,6 @@
 # ai-harnesses
 
-Shared Home Manager config for Claude Code, Codex, Gemini CLI, opencode, Pi, and MCP catalogs.
+Shared Home Manager config for Claude Code, Codex, Gemini CLI, opencode, Pi, Oh My Pi, and MCP catalogs.
 
 Keep this repo focused on portable harness config, not machine-specific system
 configuration.
@@ -25,7 +25,7 @@ Optional mode and MCP selection:
 
 ```nix
 aiHarnesses.mode = "restricted"; # default: ask for writes/unknown bash
-# aiHarnesses.mode = "auto";     # Pi uses pi-automode without permission prompts
+# aiHarnesses.mode = "auto";     # Pi and Oh My Pi use pi-automode
 # aiHarnesses.mode = "yolo";     # container/sandbox use: allow broadly
 
 aiHarnesses.mcp.enable = true;         # false writes empty MCP configs
@@ -52,6 +52,7 @@ nix build .#homeConfigurations.<name>.activationPackage \
 - Codex config lives in `codex.nix`.
 - opencode config lives in `opencode.nix`.
 - Pi config lives in `pi.nix`.
+- Oh My Pi config lives in `omp.nix`.
 - Global engineering guidance lives in `files/AGENTS.md` and is linked to each harness's standard user-level instruction path.
 - Provider login/auth is not synced here. Each harness keeps its own auth flow and credentials.
 - Aftershoot and Atlassian MCP auth use OAuth. Pi requests only Jira/Confluence read/search scopes for Atlassian and hides known write/non-Jira/Confluence tools via `excludeTools`; org-level Atlassian permissions are still the hard read-only boundary.
@@ -61,6 +62,27 @@ nix build .#homeConfigurations.<name>.activationPackage \
 - Pi uses `pi-lean-ctx` in additive, lean-profile mode for compressed reads and persistent caching while keeping native bash on the readonly-bash permission path.
 - `code-review-graph` and `bestiary` are installed once as uv tools (upgraded by `just update` in dotfiles) and started lazily from the shared MCP catalog.
 - `pi --lean` (`patches/lean-mode.ts`) cuts the fixed prompt from ~20k to ~9k tokens for small-context local models (`pi --local --lean`): it hides the tools and skills that `piLeanConfig` in `pi.nix` leaves out. Hidden skills still run via `/skill:name`.
+
+## Oh My Pi
+
+Run `omp login openai-codex` once per host. Use `/model` to switch between
+Codex, OpenCode Go and Strata. Go reads `~/.config/creds/opencode.txt`.
+`omp models refresh strata` updates the local list after a model change.
+
+Global instructions live in `RULES.md` so workers inherit them. OMP reads
+project `AGENTS.md` or `CLAUDE.md`, preferring `AGENTS.md` at the same level.
+Skills come from Claude's local and synced folders. Hosted services used by
+individual skills still need their own connections.
+
+In auto mode the current model reviews tool calls through Pi's reviewer.
+Check `/automode status`. The native CLI keeps approval prompts if the extension
+fails to load. Paseo's Full Access mode explicitly selects unattended operation.
+Use Always Ask for manual approval. The reviewer does not provide an OS sandbox.
+
+Local MCP servers run directly. `scripts/codex-mcp.py` shares the signed-in Codex
+CLI's Slack, Gmail, Atlassian, PostHog and INDmoney tools without a model turn.
+Slack, Gmail and Atlassian use explicit read lists. Reconnect Slack or Gmail in
+ChatGPT and run `codex mcp login <server>` for expired server credentials.
 
 ## Codex
 
@@ -236,6 +258,7 @@ Home Manager writes:
 - `~/.claude/settings.json`
 - `~/.claude.json`
 - `~/.codex/config.toml` (only the keys above)
+- `~/.omp/agent/{RULES.md,config.yml,models.yml,mcp.json}` and the OMP reviewer copy
 - `~/.config/opencode/opencode.json`
 - `~/.config/opencode/package.json`
 - `~/.config/opencode/plugins/readonly-bash.js`
