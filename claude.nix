@@ -50,7 +50,8 @@ let
   hasMcp = name: builtins.hasAttr name claudeMcpServers;
   claudeMcpAllows =
     lib.optionals (hasMcp "bestiary") [ "mcp__bestiary" ]
-    ++ lib.optionals (hasMcp "chrome-devtools") [ "mcp__chrome-devtools" ]
+    ++ lib.optionals (hasMcp "browser-personal") [ "mcp__browser-personal" ]
+    ++ lib.optionals (hasMcp "browser-work") [ "mcp__browser-work" ]
     ++ lib.optionals (hasMcp "peekaboo") [ "mcp__peekaboo" ];
 
   claudeSettings = {
@@ -63,7 +64,6 @@ let
       commit = "";
       pr = "";
     };
-    # One browser path: Chrome DevTools MCP on the running Chrome.
     deniedMcpServers = [
       { serverName = "claude-in-chrome"; }
     ];
@@ -86,7 +86,7 @@ let
             "WebFetch"
             "WebSearch"
           ] ++ claudeMcpAllows;
-          ask = [ "mcp__chrome-devtools__new_page" ] ++ lib.optionals isRestricted [
+          ask = lib.optionals isRestricted [
             "Edit"
             "Write"
           ];
@@ -115,7 +115,6 @@ in
     ${helpers.writeJson "$HOME/.claude/settings.json" claudeSettings}
     ${helpers.mergeJson "$HOME/.claude.json" {
       mcpServers = claudeMcpServers;
-      # Chrome is driven through Chrome DevTools MCP, not the extension.
       claudeInChromeDefaultEnabled = false;
     }}
   '';

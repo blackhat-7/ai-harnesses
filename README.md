@@ -29,7 +29,8 @@ aiHarnesses.mode = "restricted"; # default: ask for writes/unknown bash
 # aiHarnesses.mode = "yolo";     # container/sandbox use: allow broadly
 
 aiHarnesses.mcp.enable = true;         # false writes empty MCP configs
-aiHarnesses.mcp.enabledServers = null; # all known servers, or e.g. [ "bestiary" "playwright" ]
+aiHarnesses.mcp.enabledServers = null; # all known servers, or e.g. [ "bestiary" "browser-work" ]
+# aiHarnesses.mcp.browserHost = "macbook"; # omit when Chrome runs locally
 
 # Optional: omit packages, uninstall stale copies, and skip their patches/setup.
 aiHarnesses.pi.disabledPackages = [ "npm:pi-claude-style-tools" ];
@@ -44,6 +45,15 @@ the command line when needed:
 nix build .#homeConfigurations.<name>.activationPackage \
   --override-input ai-harnesses path:/path/to/ai-harnesses
 ```
+
+## Chrome
+
+Install [Browser Profile MCP](https://github.com/guilhermegm/browser-profile-mcp) in
+`~/.local/share/browser-profile-mcp` on the Chrome host. Run `npm ci --omit=dev --ignore-scripts`
+there. Pair each extension once using `node bridge.js profile work` or
+`node bridge.js profile personal` in the matching profile. Keep the codes private.
+Leave a regular window open for each profile. Test each server with `tabs(action="list")`.
+When migrating, remove the old Codex entry with `codex mcp remove chrome-devtools`.
 
 ## Source of truth
 

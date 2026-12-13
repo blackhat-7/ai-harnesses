@@ -38,6 +38,11 @@
     };
 
     mcp = {
+      browserHost = lib.mkOption {
+        type = lib.types.nullOr lib.types.str;
+        default = null;
+        description = "SSH host running Browser Profile MCP. Use null for local Chrome.";
+      };
       enable = lib.mkOption {
         type = lib.types.bool;
         default = true;

@@ -12,6 +12,8 @@ let
   hasMcp = name: builtins.hasAttr name mcpData.mcpServers;
   opencodeEnabled = {
     bestiary = true;
+    browser-work = true;
+    browser-personal = true;
     aftershoot-mcp = true;
     atlassian = true;
     slack = true;

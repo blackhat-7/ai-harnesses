@@ -92,6 +92,35 @@ let
   };
   uvToolBin = name: "${config.home.homeDirectory}/.local/bin/${name}";
 
+  # Run the launcher where Chrome and its pairing keys live.
+  browser =
+    profile:
+    let
+      launcher = ".local/share/browser-profile-mcp/mcp.js";
+      host = config.aiHarnesses.mcp.browserHost or null;
+    in
+    if host == null then
+      {
+        command = "node";
+        args = [
+          "${config.home.homeDirectory}/${launcher}"
+          profile
+        ];
+      }
+    else
+      {
+        command = "ssh";
+        args = [
+          "-T"
+          "-o"
+          "BatchMode=yes"
+          "-o"
+          "ConnectTimeout=6"
+          host
+          "node ~/${launcher} ${profile}"
+        ];
+      };
+
   allMcpServers = {
     bestiary = {
       # Read the Reddit keys from the creds files: sessions not started from
@@ -130,18 +159,8 @@ let
       type = "http";
       url = "https://mcp.posthog.com/mcp?readonly=true&mode=tools";
     };
-    chrome-devtools = {
-      # Attach to the Chrome the user is already running: real profile, real
-      # logins, and the open tab can be reused instead of opening a new one.
-      command = "npx";
-      args = [
-        "-y"
-        "chrome-devtools-mcp@latest"
-        "--autoConnect=true"
-        "--channel=stable"
-        "--usageStatistics=false"
-      ];
-    };
+    browser-work = browser "work";
+    browser-personal = browser "personal";
     slack = {
       command = "node";
       args = [
