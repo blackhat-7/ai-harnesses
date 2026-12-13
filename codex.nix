@@ -66,6 +66,7 @@ let
     .${mode};
 
   codexConfig = permissions // {
+    model_context_window = 872000;
     web_search = "live";
     # Repos that only have a CLAUDE.md still give Codex their instructions.
     project_doc_fallback_filenames = [ "CLAUDE.md" ];
