@@ -66,7 +66,7 @@ When migrating, remove the old Codex entry with `codex mcp remove chrome-devtool
 - Global engineering guidance lives in `files/AGENTS.md` and is linked to each harness's standard user-level instruction path.
 - Provider login/auth is not synced here. Each harness keeps its own auth flow and credentials.
 - Aftershoot and Atlassian MCP auth use OAuth. Pi requests only Jira/Confluence read/search scopes for Atlassian and hides known write/non-Jira/Confluence tools via `excludeTools`; org-level Atlassian permissions are still the hard read-only boundary.
-- Claude Code does not get the `atlassian` MCP server; Atlassian there comes from the claude.ai Rovo connector. Pi and opencode still use it.
+- Claude Code does not get the `atlassian` MCP server; Atlassian there comes from the claude.ai "Atlassian MCP" connector. Pi and opencode still use it.
 - The `slack` and `gmail` MCP servers (`scripts/connector-mcp.mjs`) give pi and opencode read-only Slack and Gmail through Claude Code's claude.ai connectors: each call runs `claude -p` on Haiku with only the connector's read tools allowed (~6s for a lookup, about a minute to count hundreds of messages; uses your Claude plan). With `export: true` they save the raw pages to a file for exact counts with code. Slack message permalinks come back as `slack://` links that open the desktop app at the message. Claude Code itself uses the connectors directly.
 - `readonly-bash` is consumed as a flake input and exposed to Pi/opencode wrappers.
 - Pi uses `pi-lean-ctx` in additive, lean-profile mode for compressed reads and persistent caching while keeping native bash on the readonly-bash permission path.
