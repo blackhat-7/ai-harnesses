@@ -19,6 +19,7 @@ let
   extraSettings = {
     browser-personal.startup_timeout_sec = 20;
     browser-work.startup_timeout_sec = 20;
+    aftershoot-mcp.cwd = config.home.homeDirectory;
     aftershoot-mcp.startup_timeout_sec = 60;
     peekaboo.disabled_tools = [ "browser" ];
     # Jira and Confluence only, with writes, as Claude Code's Rovo connector has.
