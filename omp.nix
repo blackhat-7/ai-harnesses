@@ -6,6 +6,33 @@
 }:
 let
   helpers = import ./helpers.nix { inherit pkgs; };
+  # OMP 19.7 adds per-scout MCP scoping. Use the upstream release until nixpkgs has it.
+  ompVersion = "19.7.0";
+  ompAssets = {
+    aarch64-darwin = {
+      name = "omp-darwin-arm64";
+      hash = "sha256:f392147ef836de1982375d83b3449bf394fcadef0f5b849c008e660e17aea6ab";
+    };
+    x86_64-darwin = {
+      name = "omp-darwin-x64";
+      hash = "sha256:991ef3092f50100ccf9d70f42f01a52cd5f5b6f33e0cb5caf0b3a5451dabbe2a";
+    };
+    aarch64-linux = {
+      name = "omp-linux-musl-arm64";
+      hash = "sha256:09b4c28d5bee778c28bcb792b8c856e5c14a7b3859a93d46aad9ac834589c9e8";
+    };
+    x86_64-linux = {
+      name = "omp-linux-musl-x64";
+      hash = "sha256:47f89ecee66a2a460242fa09735f023ff118c8a627f3b6b3141e49605bdb159a";
+    };
+  };
+  ompAsset = ompAssets.${pkgs.stdenv.hostPlatform.system};
+  omp = pkgs.runCommand "omp-${ompVersion}" { } ''
+    install -Dm755 ${pkgs.fetchurl {
+      url = "https://github.com/can1357/oh-my-pi/releases/download/v${ompVersion}/${ompAsset.name}";
+      inherit (ompAsset) hash;
+    }} "$out/bin/omp"
+  '';
   inherit (import ./mcp-servers.nix { inherit pkgs lib config; }) mcpServers atlassianReadOnlyTools;
   mode = config.aiHarnesses.mode;
   auto =
@@ -53,7 +80,7 @@ let
       config.aiHarnesses.claude.localModelBaseUrl;
 in
 {
-  home.packages = [ pkgs.omp ];
+  home.packages = [ omp ];
   home.activation.writeOmpConfig = lib.hm.dag.entryAfter [ "writeBoundary" "install-pi" ] ''
     dir="$HOME/.omp/agent"
     mkdir -p "$dir"
@@ -115,6 +142,9 @@ in
     mcp:
       evalNamespaces: true
       startupTimeoutMs: 5000
+    task:
+      agentMcp:
+        scout: none
     skills:
       customDirectories: $(${pkgs.jq}/bin/jq -cn --args '$ARGS.positional' "''${skills[@]}")
     tools:
