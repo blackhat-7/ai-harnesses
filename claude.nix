@@ -66,6 +66,8 @@ let
     };
     deniedMcpServers = [
       { serverName = "claude-in-chrome"; }
+      { serverName = "claude.ai Atlassian Rovo"; }
+      { serverName = "claude.ai PostHog"; }
     ];
     permissions =
       if isYolo then
