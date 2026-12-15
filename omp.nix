@@ -97,6 +97,7 @@ in
       ${helpers.writeJson "$dir/extensions/pi-automode/config.json" {
         autoMode = {
           allowInsideWorkingDirectory = true;
+          classifierModel = "opencode-go/deepseek-v4.1-flash";
           classifierReasoningLevel = "low";
           classifierTimeoutMs = 25000;
         };
