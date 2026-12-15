@@ -25,7 +25,7 @@ let
   local = builtins.removeAttrs mcpServers (builtins.attrNames shared);
   filters = builtins.mapAttrs (
     name: _: if name == "atlassian" then atlassianReadOnlyTools else null
-  ) shared;
+  ) (builtins.removeAttrs shared [ "posthog" ]);
   servers =
     local
     # Listing Aftershoot tools can exceed 30s. This setting also controls
