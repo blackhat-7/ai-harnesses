@@ -175,11 +175,7 @@ let
         "gmail"
       ];
     };
-  }
-  // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
-    # heimdall.aftershoot.dev blocks direct clients. Its work-tailnet name is open, and the
-    # Mac's userspace work tailscaled reaches it only through its HTTP proxy, which
-    # mcp-remote can use. The PC has no work tailnet. mcp-remote runs the Google sign-in.
+    # Reach Heimdall through the userspace work tailnet on both machines.
     aftershoot-mcp = {
       command = "npx";
       args = [
@@ -190,6 +186,8 @@ let
       ];
       env.HTTPS_PROXY = "http://127.0.0.1:1055";
     };
+  }
+  // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
     # Computer use: screenshots, clicks, typing. Installed by peekaboo.nix.
     peekaboo = {
       command = "peekaboo";
