@@ -18,12 +18,12 @@ let
       hash = "sha256:991ef3092f50100ccf9d70f42f01a52cd5f5b6f33e0cb5caf0b3a5451dabbe2a";
     };
     aarch64-linux = {
-      name = "omp-linux-musl-arm64";
-      hash = "sha256:09b4c28d5bee778c28bcb792b8c856e5c14a7b3859a93d46aad9ac834589c9e8";
+      name = "omp-linux-arm64";
+      hash = "sha256:00f305e4c1f233ff96893ed0c2483a00caa2b73277da087e3d6284c4c9372435";
     };
     x86_64-linux = {
-      name = "omp-linux-musl-x64";
-      hash = "sha256:47f89ecee66a2a460242fa09735f023ff118c8a627f3b6b3141e49605bdb159a";
+      name = "omp-linux-x64";
+      hash = "sha256:105989583211dddb13a9c56c0e671f380e33f15ab7f7e4a04250e7eaa441a216";
     };
   };
   ompAsset = ompAssets.${pkgs.stdenv.hostPlatform.system};
