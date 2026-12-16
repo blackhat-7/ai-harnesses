@@ -69,6 +69,7 @@ let
   codexConfig = permissions // {
     model_context_window = 872000;
     web_search = "live";
+    apps.connector_76869538009648d5b282a4bb21c3d157.enabled = false;
     # Repos that only have a CLAUDE.md still give Codex their instructions.
     project_doc_fallback_filenames = [ "CLAUDE.md" ];
     mcp_servers = builtins.mapAttrs codexMcpServer codexMcpServers;
