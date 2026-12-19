@@ -151,5 +151,14 @@ in
       approvalMode: ${if mode == "yolo" then "yolo" else "always-ask"}
     ${lib.optionalString auto ''extensions: ["$dir/pi-automode/index.ts"]''}
     EOF
+    # Bundled scout/sonic/reviewer pin @smol/@slow, which resolve from the
+    # stored default role (Astra), not the live selected model. Re-export
+    # them and point them at @default so subagents inherit the session model.
+    ${omp}/bin/omp agents unpack --dir "$dir/agents" --force
+    for agent in scout sonic reviewer; do
+      sed -i.bak -e 's/"@smol"/"@default"/' -e 's/"@slow"/"@default"/' "$dir/agents/$agent.md"
+      rm -f "$dir/agents/$agent.md.bak"
+      grep -qF '"@default"' "$dir/agents/$agent.md"
+    done
   '';
 }

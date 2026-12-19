@@ -78,6 +78,8 @@ When migrating, remove the old Codex entry with `codex mcp remove chrome-devtool
 Run `omp login openai-codex` once per host. Use `/model` to switch between
 Codex, OpenCode Go and Strata. Go reads `~/.config/creds/opencode.txt`.
 `omp models refresh strata` updates the local list after a model change.
+Subagents (`scout`, `sonic`, `reviewer`) inherit the selected model via
+`@default`; activation re-exports the bundled agents with that override.
 
 Global instructions live in `RULES.md` so workers inherit them. OMP reads
 project `AGENTS.md` or `CLAUDE.md`, preferring `AGENTS.md` at the same level.
