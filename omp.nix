@@ -37,6 +37,7 @@ let
   mode = config.aiHarnesses.mode;
   auto =
     mode == "auto"
+    && config.aiHarnesses.omp.autoMode
     && !(builtins.elem "npm:@czottmann/pi-automode" config.aiHarnesses.pi.disabledPackages);
   # Codex already owns the OAuth sessions. Keep local processes native to OMP.
   shared = lib.filterAttrs (

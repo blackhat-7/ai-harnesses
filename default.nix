@@ -61,6 +61,12 @@
       description = "Default base URL `claude-local` discovers local models from.";
     };
 
+    omp.autoMode = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Whether OMP loads the automode permission reviewer in auto mode.";
+    };
+
     pi.disabledPackages = lib.mkOption {
       type = lib.types.listOf lib.types.str;
       default = [ ];
