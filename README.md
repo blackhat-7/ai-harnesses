@@ -61,7 +61,9 @@ When migrating, remove the old Codex entry with `codex mcp remove chrome-devtool
 - Claude Code config lives in `claude.nix`.
 - Codex config lives in `codex.nix`.
 - opencode config lives in `opencode.nix`.
-- Pi config lives in `pi.nix`.
+- Pi config lives in `pi.nix`. Local model discovery URLs are
+  `aiHarnesses.pi.localModelBaseUrl` and `aiHarnesses.pi.localSideBaseUrl`; set them
+  to addresses Strata accepts on each host.
 - Oh My Pi config lives in `omp.nix`.
 - Global engineering guidance lives in `files/AGENTS.md` and is linked to each harness's standard user-level instruction path.
 - Provider login/auth is not synced here. Each harness keeps its own auth flow and credentials.

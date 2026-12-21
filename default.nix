@@ -72,5 +72,17 @@
       default = [ ];
       description = "Pi package sources to omit, uninstall, and skip package-specific setup for.";
     };
+
+    pi.localModelBaseUrl = lib.mkOption {
+      type = lib.types.str;
+      default = "http://pc:6868";
+      description = "Base URL Pi uses to discover local models.";
+    };
+
+    pi.localSideBaseUrl = lib.mkOption {
+      type = lib.types.str;
+      default = "http://pc:6869";
+      description = "Base URL Pi uses for local side models.";
+    };
   };
 }

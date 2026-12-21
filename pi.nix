@@ -20,6 +20,16 @@ let
   # to tell automode's classifier calls apart from pi's own.
   piClaudeBridge = "npm:pi-claude-bridge@0.12.0";
 
+  localModelProvider = pkgs.writeText "local-model-provider.ts" (
+    builtins.replaceStrings
+      [ "http://pc:6868/v1" "http://pc:6869/v1" ]
+      [
+        "${lib.removeSuffix "/" config.aiHarnesses.pi.localModelBaseUrl}/v1"
+        "${lib.removeSuffix "/" config.aiHarnesses.pi.localSideBaseUrl}/v1"
+      ]
+      (builtins.readFile ./patches/local-model-provider.ts)
+  );
+
   readonlyBashSrc = aiHarnessesInputs.readonly-bash;
   readonlyBashPkg = pkgs.callPackage "${readonlyBashSrc}/package.nix" {
     defaultConfigPath = "~/.pi/agent/readonly-bash.json";
@@ -138,7 +148,7 @@ let
     extensions = [
       "${./readonly-bash-classifier.js}"
       "${./patches/pi-mouse.js}"
-      "${./patches/local-model-provider.ts}"
+      "${localModelProvider}"
       "${./patches/lean-mode.ts}"
     ] ++ lib.optionals piPermissionSystemEnabled [
       "${./patches/pi-permission-dialog-queue.js}"
