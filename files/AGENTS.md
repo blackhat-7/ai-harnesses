@@ -47,8 +47,8 @@ Set the Agent tool's `model` by how easily you can catch the agent's mistakes:
 
 ## sudo
 
-- Local `sudo` (the user's PC and Mac) needs no password: it asks the user's phone to approve the exact command. When a task needs root, run plain `sudo <command>`. Don't ask for a password, and don't tell the user to run it instead.
-- Don't use `sudo -n`, `-S` or `-A`: they fail without asking the phone. Each sudo sends one push, so keep the command clear and avoid many small sudo calls.
+- On the user's PC and Mac, every agent sudo needs a reason. Run `APPROVE_REASON='Apply the new network settings' sudo <command>`. Replace the example with the specific purpose of this command in one short sentence, at most 140 printable ASCII characters. Never include secrets. For SSH, set the variable on the host running sudo.
+- The user approves the exact command and reason on the Mac or iPhone. Never ask for a password, use `sudo -n`, `-S` or `-A`, or tell the user to run it instead. Keep commands clear and avoid many small sudo calls.
 - If sudo says denied or no answer, stop and ask the user. Don't retry.
 
 ## Time-sensitive work
