@@ -206,6 +206,11 @@ let
         "--allow-temporary-clipboard"
       ];
     };
+  } // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+    blender = {
+      command = uvToolBin "mcp-for-blender";
+      env.DISABLE_TELEMETRY = "true";
+    };
   };
 
   unknownServers =
@@ -213,7 +218,7 @@ let
       [ ]
     else
       builtins.filter (name: !(builtins.hasAttr name allMcpServers)) selectedServers;
-  mcpServers =
+  codexOmpServers =
     assert lib.assertMsg (unknownServers == [ ])
       "Unknown aiHarnesses.mcp.enabledServers: ${builtins.concatStringsSep ", " unknownServers}";
     if !mcpEnable then
@@ -223,6 +228,7 @@ let
     else
       lib.filterAttrs (name: _: builtins.elem name selectedServers) allMcpServers;
 
+  mcpServers = builtins.removeAttrs codexOmpServers [ "blender" ];
   piMcpServer =
     name: v:
     let
@@ -258,7 +264,10 @@ in
     atlassianReadOnlyTools
     atlassianWriteTools
     mcpServers
+    codexOmpServers
     ;
   piMcpServers = builtins.mapAttrs piMcpServer mcpServers;
-  uvTools = lib.filterAttrs (name: _: mcpServers ? ${name}) uvToolSources;
+  uvTools =
+    lib.filterAttrs (name: _: mcpServers ? ${name}) uvToolSources
+    // lib.optionalAttrs (codexOmpServers ? blender) { mcp-for-blender = "mcp-for-blender"; };
 }

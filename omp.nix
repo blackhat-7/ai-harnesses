@@ -33,7 +33,7 @@ let
       inherit (ompAsset) hash;
     }} "$out/bin/omp"
   '';
-  inherit (import ./mcp-servers.nix { inherit pkgs lib config; }) mcpServers atlassianReadOnlyTools;
+  inherit (import ./mcp-servers.nix { inherit pkgs lib config; }) codexOmpServers atlassianReadOnlyTools;
   mode = config.aiHarnesses.mode;
   auto =
     mode == "auto"
@@ -49,8 +49,8 @@ let
       "posthog"
       "indmoney"
     ]
-  ) mcpServers;
-  local = builtins.removeAttrs mcpServers (builtins.attrNames shared);
+  ) codexOmpServers;
+  local = builtins.removeAttrs codexOmpServers (builtins.attrNames shared);
   filters = builtins.mapAttrs (
     name: _: if name == "atlassian" then atlassianReadOnlyTools else null
   ) (builtins.removeAttrs shared [ "posthog" ]);

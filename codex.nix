@@ -11,7 +11,7 @@ let
 
   # Codex has its own Gmail and Slack plugins (ChatGPT connectors); these two would
   # call Claude Code.
-  codexMcpServers = builtins.removeAttrs mcpData.mcpServers [
+  codexMcpServers = builtins.removeAttrs mcpData.codexOmpServers [
     "slack"
     "gmail"
   ];
