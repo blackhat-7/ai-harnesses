@@ -90,7 +90,7 @@ in
     providers:
       opencode-go:
         apiKey: "!cat $HOME/.config/creds/opencode.txt"
-      strata:
+      lct:
         baseUrl: ${localUrl}/v1
         api: openai-completions
         apiKey: local

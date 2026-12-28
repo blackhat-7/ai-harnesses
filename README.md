@@ -78,8 +78,8 @@ When migrating, remove the old Codex entry with `codex mcp remove chrome-devtool
 ## Oh My Pi
 
 Run `omp login openai-codex` once per host. Use `/model` to switch between
-Codex, OpenCode Go and Strata. Go reads `~/.config/creds/opencode.txt`.
-`omp models refresh strata` updates the local list after a model change.
+Codex, OpenCode Go and llama.cpp Tuner (`lct`). Go reads `~/.config/creds/opencode.txt`.
+`omp models refresh lct` updates the local list after a model change.
 Subagents (`scout`, `sonic`, `reviewer`) inherit the selected model via
 `@default`; activation re-exports the bundled agents with that override.
 
