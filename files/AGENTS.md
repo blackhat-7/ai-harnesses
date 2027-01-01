@@ -1,5 +1,7 @@
 # Engineering Standard
 
+**Parallelize independent work.** For any task, start independent tool calls together when it saves time. Run calls in sequence when one needs another’s result or they could interfere with each other.
+
 These rules are non-negotiable for every design and code change.
 
 - **Correctness first.** Fully satisfy explicit requirements. Never trade correctness, security, or data integrity for brevity.
