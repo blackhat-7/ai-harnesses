@@ -6,24 +6,23 @@
 }:
 let
   helpers = import ./helpers.nix { inherit pkgs; };
-  # OMP 19.7 adds per-scout MCP scoping. Use the upstream release until nixpkgs has it.
-  ompVersion = "19.7.0";
+  ompVersion = "19.9.2";
   ompAssets = {
     aarch64-darwin = {
       name = "omp-darwin-arm64";
-      hash = "sha256:f392147ef836de1982375d83b3449bf394fcadef0f5b849c008e660e17aea6ab";
+      hash = "sha256:59b9fa34f8226dadb83f6989748abc6f0e63dd96e2fced63c958f6a0270ccc65";
     };
     x86_64-darwin = {
       name = "omp-darwin-x64";
-      hash = "sha256:991ef3092f50100ccf9d70f42f01a52cd5f5b6f33e0cb5caf0b3a5451dabbe2a";
+      hash = "sha256:35f19c470cbba7cab735f53fd94574562abf5e68f8a47d27daaff2748689941f";
     };
     aarch64-linux = {
       name = "omp-linux-arm64";
-      hash = "sha256:00f305e4c1f233ff96893ed0c2483a00caa2b73277da087e3d6284c4c9372435";
+      hash = "sha256:c1b18d0796227ab69604b309fdb71d92c90fcafb634215636ea34057e82b5996";
     };
     x86_64-linux = {
       name = "omp-linux-x64";
-      hash = "sha256:105989583211dddb13a9c56c0e671f380e33f15ab7f7e4a04250e7eaa441a216";
+      hash = "sha256:736190070275a4980d27e595ff63cb6a395e4ee938f8d2ab64dff0950708801f";
     };
   };
   ompAsset = ompAssets.${pkgs.stdenv.hostPlatform.system};
